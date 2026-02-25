@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Zedia</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; padding-bottom: 20px; margin-bottom: 30px;">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <img src="/static/logo.png" alt="Zedia Logo" class="nav-logo">
+                <div style="border-left: 1px solid #444; padding-left: 15px;">
+                    <span class="status-dot"></span>
+                    <span style="color: #aaa; font-size: 0.85em;">Online: <strong id="userNameDisplay" style="color: #fff;"></strong></span>
+                </div>
+            </div>
+            <button id="logoutBtn" style="background: var(--danger-color); color: white; padding: 8px 18px;">Sair</button>
+        </header>
+
+        <section>
+            <h3>Novo Template</h3>
+            <form id="templateForm">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <input type="text" id="templateTitle" placeholder="Título Interno" required>
+                    <input type="text" id="templateSubject" placeholder="Assunto do E-mail" required>
+                </div>
+                <textarea id="templateBody" placeholder="Conteúdo do e-mail... Use {{nome}} para personalizar." rows="5" required></textarea>
+                <button type="submit" style="background: var(--primary-color); color: white; padding: 12px 30px;">Salvar Template</button>
+            </form>
+        </section>
+
+        <section style="margin-top: 40px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3>Meus Templates</h3>
+                <span id="templateCount" style="background: #333; padding: 2px 10px; border-radius: 10px; font-size: 0.8em;">0</span>
+            </div>
+            <table>
+                <thead>
+                    <tr style="background: transparent; color: #666; font-size: 0.8em;">
+                        <th>TÍTULO</th>
+                        <th>ASSUNTO</th>
+                        <th>AÇÕES</th>
+                    </tr>
+                </thead>
+                <tbody id="templateTableBody"></tbody>
+            </table>
+        </section>
+    </div>
+
+    <div id="sendModal" class="modal">
+        <div class="modal-content">
+            <h3 style="margin-top: 0;">Enviar: <span id="modalTemplateTitle" style="color: var(--primary-color);"></span></h3>
+            <input type="text" id="destName" placeholder="Nome do Cliente">
+            <input type="email" id="destEmail" placeholder="E-mail do Cliente">
+            <button onclick="sendEmail()" style="background: var(--success-color); color: white; width: 100%; padding: 12px; margin-bottom: 10px;">Disparar E-mail</button>
+            <button onclick="closeModal()" style="background: transparent; color: #888; width: 100%; padding: 8px;">Cancelar</button>
+        </div>
+    </div>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>
